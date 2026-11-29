@@ -98,46 +98,18 @@ GRANT SELECT ON VDI_DATASETS_:VAR1.VariableCategoricalValue TO gus_r;
 
 ----------------------------------------------------------------------------------
 
--- union of all dataset-specific attributegraph tables.  needed for queries in the model.
+-- union of all dataset-specific attributegraph tables --columns needed for queries in the model.
 CREATE TABLE vdi_datasets_:VAR1.ud_attributegraph
 (
     user_dataset_id text  NOT NULL,
     entity_stable_id text NOT NULL,
-    bin_width_computed text,
-    bin_width_override text,
-    data_shape text,
     data_type text,
     definition text,
     display_name text,
-    display_order numeric,
-    display_range_max text,
-    display_range_min text,
-    display_type text,
-    distinct_values_count numeric,
-    has_study_dependent_vocabulary numeric,
-    has_values numeric,
     hidden text,
-    impute_zero numeric,
-    is_featured numeric,
-    is_merge_key numeric,
     is_multi_valued numeric,
-    is_repeated numeric,
-    is_temporal numeric,
-    lower_quartile text,
-    mean text,
-    median text,
-    parent_stable_id text,
-    precision numeric,
-    provider_label text,
-    range_max text,
-    range_min text,
-    scale text,
     stable_id text NOT NULL,
     unit text,
-    upper_quartile text,
-    variable_spec_to_impute_zeroes_for text,
-    vocabulary text,
-    weighting_variable_spec text,
     FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id),
     PRIMARY KEY (user_dataset_id, entity_stable_id, stable_id)
 )
