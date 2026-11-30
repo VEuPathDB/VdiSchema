@@ -96,3 +96,44 @@ GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.VariableCategoricalVa
 GRANT SELECT ON VDI_DATASETS_:VAR1.VariableCategoricalValue TO gus_r;
 
 
+----------------------------------------------------------------------------------
+
+-- union of all dataset-specific attributegraph tables --columns needed for queries in the model.
+CREATE TABLE vdi_datasets_:VAR1.ud_attributegraph
+(
+    user_dataset_id text  NOT NULL,
+    entity_stable_id text NOT NULL,
+    data_type text,
+    definition text,
+    display_name text,
+    hidden text,
+    is_multi_valued numeric,
+    stable_id text NOT NULL,
+    unit text,
+    FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id),
+    PRIMARY KEY (user_dataset_id, entity_stable_id, stable_id)
+);
+
+CREATE INDEX UD_attributegraph_idx ON VDI_DATASETS_:VAR1.ud_attributegraph(user_dataset_id, entity_stable_id, stable_id);
+
+GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.ud_attributegraph TO vdi_w;
+GRANT SELECT ON VDI_DATASETS_:VAR1.ud_attributegraph TO gus_r;
+
+-----------------------------------------------------------------------------------------
+
+-- union of all dataset-specific attributevalue tables.  needed for queries in the model.
+CREATE TABLE vdi_datasets_:VAR1.ud_attributevalue
+(
+    user_dataset_id text  NOT NULL,
+    entity_stable_id text NOT NULL,
+    attribute_stable_id text NOT NULL,
+    string_value text,
+    number_value numeric,
+    date_value date,
+    FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id)
+);
+
+CREATE INDEX UD_attributevalue_idx ON VDI_DATASETS_:VAR1.ud_attributevalue(user_dataset_id, entity_stable_id, attribute_stable_id);
+
+GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.ud_attributevalue TO vdi_w;
+GRANT SELECT ON VDI_DATASETS_:VAR1.ud_attributevalue TO gus_r;

@@ -151,3 +151,18 @@ GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.UD_Sample TO vdi_w;
 GRANT SELECT ON VDI_DATASETS_:VAR1.UD_Sample TO gus_r;
 GRANT SELECT ON VDI_DATASETS_:VAR1.UD_Sample_sq TO vdi_w;
 
+-----------------------------------------------------------------------------------------
+
+-- Organisms associated with a user dataset, inferred by the set of (gene) IDs in the dataset
+CREATE TABLE vdi_datasets_:VAR1.ud_IdInferredOrganisms
+(
+    user_dataset_id text NOT NULL,
+    org_abbrev text not null,
+    FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id)
+);
+
+CREATE INDEX UD_iio_idx ON VDI_DATASETS_:VAR1.ud_idinferredorganisms(user_dataset_id);
+
+GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.ud_idinferredorganisms TO vdi_w;
+GRANT SELECT ON VDI_DATASETS_:VAR1.ud_idinferredorganisms TO gus_r;
+
