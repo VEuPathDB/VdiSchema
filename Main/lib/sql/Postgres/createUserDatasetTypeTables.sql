@@ -159,7 +159,7 @@ CREATE TABLE vdi_datasets_:VAR1.ud_IdInferredOrganisms
     user_dataset_id text NOT NULL,
     org_abbrev text not null,
     FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id)
-)
+);
 
 CREATE INDEX UD_iio_idx ON VDI_DATASETS_:VAR1.ud_idinferredorganisms(user_dataset_id);
 

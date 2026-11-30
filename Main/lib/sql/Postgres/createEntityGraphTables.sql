@@ -112,7 +112,7 @@ CREATE TABLE vdi_datasets_:VAR1.ud_attributegraph
     unit text,
     FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id),
     PRIMARY KEY (user_dataset_id, entity_stable_id, stable_id)
-)
+);
 
 CREATE INDEX UD_attributegraph_idx ON VDI_DATASETS_:VAR1.ud_attributegraph(user_dataset_id, entity_stable_id, stable_id);
 
@@ -131,7 +131,7 @@ CREATE TABLE vdi_datasets_:VAR1.ud_attributevalue
     number_value numeric,
     date_value date,
     FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id)
-)
+);
 
 CREATE INDEX UD_attributevalue_idx ON VDI_DATASETS_:VAR1.ud_attributevalue(user_dataset_id, entity_stable_id, attribute_stable_id);
 
