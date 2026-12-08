@@ -125,7 +125,7 @@ GRANT SELECT ON VDI_DATASETS_:VAR1.ud_attributegraph TO gus_r;
 CREATE TABLE vdi_datasets_:VAR1.ud_attributevalue
 (
     user_dataset_id text  NOT NULL,
-    entity_stable_id text NOT NULL,
+    entity_instance_id text NOT NULL,
     attribute_stable_id text NOT NULL,
     string_value text,
     number_value numeric,
@@ -133,7 +133,7 @@ CREATE TABLE vdi_datasets_:VAR1.ud_attributevalue
     FOREIGN KEY (user_dataset_id) REFERENCES VDI_CONTROL_:VAR1.DATASET(dataset_id)
 );
 
-CREATE INDEX UD_attributevalue_idx ON VDI_DATASETS_:VAR1.ud_attributevalue(user_dataset_id, entity_stable_id, attribute_stable_id);
+CREATE INDEX UD_attributevalue_idx ON VDI_DATASETS_:VAR1.ud_attributevalue(user_dataset_id, entity_instance_id, attribute_stable_id);
 
 GRANT INSERT, SELECT, UPDATE, DELETE ON VDI_DATASETS_:VAR1.ud_attributevalue TO vdi_w;
 GRANT SELECT ON VDI_DATASETS_:VAR1.ud_attributevalue TO gus_r;
